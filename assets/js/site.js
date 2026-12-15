@@ -14,7 +14,7 @@
     try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); }
     catch { return []; }
   };
-  const saveFavorites = list => localStorage.setItem(FAV_KEY, JSON.stringify(list));
+  const saveFavorites = list => { localStorage.setItem(FAV_KEY, JSON.stringify(list)); localStorage.setItem('se-favorites-ts', String(Date.now())); };
   const notify = text => {
     let el = document.querySelector('.se-site-notice');
     if (!el) { el = document.createElement('div'); el.className='se-site-notice'; el.setAttribute('role','status'); document.body.appendChild(el); }
@@ -28,6 +28,9 @@
     document.body.classList.toggle('dark-theme', dark);
   };
   applyTheme();
+
+  // Hide the preloader as soon as the page is usable, without waiting for fonts and every image.
+  setTimeout(() => document.querySelector('.preloader')?.classList.add('hide'), 200);
 
   // A consistent, keyboard-accessible set of global tools on every page.
   const tools = document.createElement('div');
@@ -43,10 +46,34 @@
   updateCount();
   document.getElementById('se-favorites-link').addEventListener('click', () => {
     const favorites = readFavorites();
-    if (!favorites.length) return notify('Список обраного поки порожній. Натисни «♥ Зберегти» біля моделі.');
-    const names = favorites.map(x => x.name);
-    notify('В обраному: ' + names.join(' • '));
+    if (!favorites.length) return notify('Список обраного поки порожній. Натисни «♡ Зберегти» біля моделі.');
+    if (current === 'account.html') { document.getElementById('ptab-favs')?.click(); return; }
+    location.href = './account.html#favorites';
   });
+
+  // Signed-in user: show avatar + name instead of the plain "Кабінет" link (data written by the account page).
+  const renderSession = () => {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem('se-session') || 'null'); } catch {}
+    document.querySelectorAll('header nav a').forEach(a => {
+      if ((a.getAttribute('href') || '').split('/').pop() !== 'account.html') return;
+      a.classList.toggle('se-account-link', !!s);
+      a.replaceChildren();
+      if (s && s.avatar) {
+        const img = document.createElement('img'); img.src = s.avatar; img.alt = ''; img.className = 'se-nav-avatar';
+        const name = document.createElement('span'); name.textContent = (s.name || 'Кабінет').split(' ')[0];
+        a.append(img, name); a.title = 'Особистий кабінет';
+      } else a.textContent = 'Кабінет';
+    });
+  };
+  renderSession();
+  window.addEventListener('se-session', renderSession);
+  window.addEventListener('storage', e => { if (e.key === 'se-session') renderSession(); if (e.key === FAV_KEY) updateCount(); });
+
+  // Compact header after scrolling.
+  const header = document.querySelector('header');
+  const onScroll = () => header && header.classList.toggle('se-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // Mark current page in the navigation and make all sections share one navigation model.
   document.querySelectorAll('header nav a[href]').forEach(a => {

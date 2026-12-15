@@ -1,24 +1,171 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Особистий кабінет | Sneakers Evolution</title><style>
-:root{--orange:#ff4d00;--bg:#f4f4f6;--fg:#202127;--card:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,Segoe UI,sans-serif;transition:.2s}body.dark-theme{--bg:#101114;--fg:#f1f1f1;--card:#1d1f24}header{background:#252733;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}header a{color:white;text-decoration:none;margin-right:14px}.logo{font-weight:900;font-size:1.2rem}.logo span{color:var(--orange)}.account-shell{max-width:540px;margin:48px auto;padding:30px 24px;border-radius:20px;background:var(--card);box-shadow:0 10px 40px #0002}.account-shell h1{text-align:center}.account-shell p{opacity:.85}.account-shell input{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #aaa;border-radius:9px;font:inherit}.account-shell button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:9px;background:var(--orange);color:#fff;font-weight:750;cursor:pointer}.account-shell button.secondary{background:#2b2d38}.note{padding:12px;background:#fff0e9;color:#6d2805;border-radius:9px;font-size:.9rem}.status{padding:12px;background:#e9f8ef;color:#124a2b;border-radius:9px;overflow-wrap:anywhere}.hidden{display:none!important}#toggle-theme{position:fixed;right:16px;bottom:16px;background:var(--orange);color:#fff;border:0;border-radius:30px;padding:12px;cursor:pointer}
-</style><link rel="stylesheet" href="assets/css/site.css">
-</head><body><header><div class="logo">SNEAKERS<span>Evolution</span></div><nav><a href="index.html">Головна</a><a href="history.html">Історія</a><a href="brands.html">Бренди</a><a href="sneakers.html">Моделі</a><a href="culture.html">Культура</a><a href="releases.html">Новини та релізи</a><a href="gallery.html">Галерея</a><a href="account.html">Кабінет</a></nav></header>
-<main class="account-shell"><h1>Особистий кабінет</h1><p style="text-align:center">Увійди, щоб зберігати улюблені моделі та налаштування.</p><div id="status" class="status hidden" aria-live="polite"></div>
-<div id="auth-panel"><label for="email">Електронна пошта</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Мінімум 6 символів"><button id="signup">Створити акаунт</button><button id="login" class="secondary">Увійти з email</button><button id="google">Продовжити з Google</button><p class="note">Увійди через Google або створи акаунт за допомогою електронної пошти та пароля.</p></div>
-<div id="profile-panel" class="hidden"><h2>Твій профіль</h2><p id="user-label"></p><button id="logout" class="secondary">Вийти</button><p>Обрані моделі зберігаються в цьому браузері. Переглянути їх можна через кнопку «♥ Обране».</p></div></main>
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-const statusEl=document.getElementById('status'),authPanel=document.getElementById('auth-panel'),profilePanel=document.getElementById('profile-panel');
-function message(s,ok=false){statusEl.textContent=s;statusEl.classList.remove('hidden');statusEl.style.background=ok?'#e9f8ef':'#fff0e9';statusEl.style.color=ok?'#124a2b':'#6d2805'}
-const emailInput=document.getElementById('email'),passwordInput=document.getElementById('password');
-let auth=null;
-try { const { default: firebaseConfig } = await import('./firebase-config.js'); const app=initializeApp(firebaseConfig); auth=getAuth(app);
- onAuthStateChanged(auth,user=>{if(user){authPanel.classList.add('hidden');profilePanel.classList.remove('hidden');document.getElementById('user-label').textContent=user.email||user.displayName||'Авторизований користувач';message('Вхід виконано.',true)}else{authPanel.classList.remove('hidden');profilePanel.classList.add('hidden')}});
- document.getElementById('signup').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,emailInput.value.trim(),passwordInput.value)}catch(e){message(friendly(e))}};
- document.getElementById('login').onclick=async()=>{try{await signInWithEmailAndPassword(auth,emailInput.value.trim(),passwordInput.value)}catch(e){message(friendly(e))}};
- document.getElementById('google').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){message(friendly(e))}};
- document.getElementById('logout').onclick=()=>signOut(auth).catch(e=>message(friendly(e)));
-} catch(e){message('Не вдалося підключити авторизацію. Перевір інтернет і перезавантаж сторінку.')}
-function friendly(e){const c=e?.code||'';if(c.includes('email-already-in-use'))return 'Ця електронна адреса вже зареєстрована.';if(c.includes('weak-password'))return 'Пароль має містити щонайменше 6 символів.';if(c.includes('invalid-email'))return 'Перевір правильність електронної адреси.';if(c.includes('missing-password'))return 'Введи пароль.';if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Неправильна пошта або пароль.';if(c.includes('too-many-requests'))return 'Забагато спроб. Спробуй трохи пізніше.';if(c.includes('unauthorized-domain'))return 'Вхід через Google з цієї адреси ще не дозволено. Спробуй пізніше або увійди через email.';if(c.includes('network-request-failed'))return 'Перевір підключення до інтернету.';if(c.includes('popup-blocked'))return 'Дозволь спливні вікна для входу через Google.';if(c.includes('popup-closed'))return 'Вікно Google-входу було закрито.';return 'Не вдалося виконати дію: '+(e?.message||'невідома помилка')}
-</script><script src="assets/js/site.js" defer></script>
-</body></html>
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Особистий кабінет | Sneakers Evolution</title>
+<meta name="description" content="Особистий кабінет Sneakers Evolution: профіль, аватар, обрані моделі та налаштування.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%91%9F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/account.css">
+</head>
+<body data-page="account" class="acc-body">
+<header class="acc-header">
+  <div class="acc-header-inner">
+    <a class="logo" href="index.html">SNEAKERS<span>Evolution</span></a>
+    <button class="mobile-toggle" type="button" aria-label="Меню" aria-expanded="false">☰</button>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="history.html">Історія</a></li>
+        <li><a href="brands.html">Бренди</a></li>
+        <li><a href="sneakers.html">Моделі</a></li>
+        <li><a href="culture.html">Культура</a></li>
+        <li><a href="releases.html">Новини та релізи</a></li>
+        <li><a href="gallery.html">Галерея</a></li>
+        <li><a href="account.html">Кабінет</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="acc-main">
+  <!-- Loading -->
+  <div id="view-loading" class="acc-loading"><div class="acc-spinner"></div><p>Завантажуємо кабінет…</p></div>
+
+  <!-- Signed out -->
+  <section id="view-auth" class="acc-auth hidden" aria-labelledby="auth-title">
+    <div class="acc-auth-art">
+      <div class="acc-auth-art-inner">
+        <p class="acc-eyebrow">Sneakers Evolution</p>
+        <h1 id="auth-title">Твій особистий кабінет</h1>
+        <ul class="acc-perks">
+          <li><span>👟</span>Збирай колекцію улюблених моделей</li>
+          <li><span>🖼️</span>Власна аватарка та профіль снікерхеда</li>
+          <li><span>🏆</span>Рівні колекціонера за активність</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc-auth-card">
+      <div class="acc-tabs" role="tablist">
+        <button role="tab" id="tab-login" aria-selected="true" data-mode="login">Вхід</button>
+        <button role="tab" id="tab-signup" aria-selected="false" data-mode="signup">Реєстрація</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <div id="field-name" class="acc-field hidden">
+          <label for="name">Ім'я</label>
+          <input id="name" type="text" autocomplete="name" placeholder="Як до тебе звертатися?" maxlength="40">
+        </div>
+        <div class="acc-field">
+          <label for="email">Електронна пошта</label>
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="acc-field">
+          <label for="password">Пароль</label>
+          <div class="acc-password">
+            <input id="password" type="password" autocomplete="current-password" placeholder="Мінімум 6 символів" required minlength="6">
+            <button type="button" id="toggle-password" aria-label="Показати пароль">👁</button>
+          </div>
+        </div>
+        <button type="button" id="forgot" class="acc-link">Забули пароль?</button>
+        <div id="auth-status" class="acc-status hidden" role="status" aria-live="polite"></div>
+        <button type="submit" id="auth-submit" class="acc-btn acc-btn-primary">Увійти</button>
+      </form>
+      <div class="acc-divider"><span>або</span></div>
+      <button type="button" id="google" class="acc-btn acc-btn-google">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        Продовжити з Google
+      </button>
+    </div>
+  </section>
+
+  <!-- Signed in -->
+  <section id="view-profile" class="acc-profile hidden">
+    <div class="acc-cover">
+      <div class="acc-cover-inner">
+        <div class="acc-avatar-wrap">
+          <img id="avatar" class="acc-avatar" alt="Аватар профілю">
+          <button type="button" id="avatar-btn" class="acc-avatar-btn" aria-label="Змінити аватар" aria-haspopup="dialog">📷</button>
+        </div>
+        <div class="acc-identity">
+          <h1 id="profile-name">Снікерхед</h1>
+          <p id="profile-email" class="acc-muted"></p>
+          <div class="acc-badges">
+            <span id="level-badge" class="acc-badge">Новачок</span>
+            <span id="since-badge" class="acc-badge acc-badge-ghost"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-stats">
+      <div class="acc-stat"><strong id="stat-favs">0</strong><span>обраних моделей</span></div>
+      <div class="acc-stat"><strong id="stat-days">1</strong><span>днів з нами</span></div>
+      <div class="acc-stat"><strong id="stat-brand">—</strong><span>улюблений бренд</span></div>
+      <div class="acc-stat acc-stat-progress">
+        <span id="level-next">До рівня «Колекціонер»: 3 моделі</span>
+        <div class="acc-progress"><div id="level-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="acc-tabs acc-tabs-wide" role="tablist" aria-label="Розділи кабінету">
+      <button role="tab" aria-selected="true" data-panel="panel-profile" id="ptab-profile">Профіль</button>
+      <button role="tab" aria-selected="false" data-panel="panel-favs" id="ptab-favs">Обране</button>
+      <button role="tab" aria-selected="false" data-panel="panel-settings" id="ptab-settings">Налаштування</button>
+    </div>
+
+    <div id="panel-profile" class="acc-panel" role="tabpanel" aria-labelledby="ptab-profile">
+      <form id="profile-form" class="acc-grid-form">
+        <div class="acc-field"><label for="p-name">Ім'я</label><input id="p-name" maxlength="40" placeholder="Твоє ім'я"></div>
+        <div class="acc-field"><label for="p-city">Місто</label><input id="p-city" maxlength="40" placeholder="Наприклад, Київ"></div>
+        <div class="acc-field"><label for="p-brand">Улюблений бренд</label>
+          <select id="p-brand"><option value="">Не обрано</option><option>Nike</option><option>Adidas</option><option>Converse</option><option>Puma</option><option>New Balance</option><option>Reebok</option><option>Jordan</option></select></div>
+        <div class="acc-field"><label for="p-size">Розмір взуття (EU)</label><input id="p-size" type="number" min="30" max="52" step="0.5" placeholder="42"></div>
+        <div class="acc-field acc-span"><label for="p-bio">Про себе</label><textarea id="p-bio" maxlength="240" rows="3" placeholder="Яку пару вважаєш грейлом? З чого почалась колекція?"></textarea><small class="acc-muted"><span id="bio-count">0</span>/240</small></div>
+        <div class="acc-span acc-actions"><button type="submit" class="acc-btn acc-btn-primary">Зберегти профіль</button><span id="profile-status" class="acc-inline-status" role="status" aria-live="polite"></span></div>
+      </form>
+    </div>
+
+    <div id="panel-favs" class="acc-panel hidden" role="tabpanel" aria-labelledby="ptab-favs">
+      <div id="favs-grid" class="acc-favs"></div>
+      <div id="favs-empty" class="acc-empty hidden">
+        <p>👟 Тут поки порожньо.</p>
+        <p class="acc-muted">Натисни «♡ Зберегти» на картці моделі, і вона з'явиться тут.</p>
+        <a class="acc-btn acc-btn-primary" href="sneakers.html">Переглянути моделі</a>
+      </div>
+    </div>
+
+    <div id="panel-settings" class="acc-panel hidden" role="tabpanel" aria-labelledby="ptab-settings">
+      <div class="acc-settings">
+        <div class="acc-setting"><div><h3>Тема оформлення</h3><p class="acc-muted">Світла або темна тема для всього сайту.</p></div><button type="button" id="s-theme" class="acc-btn acc-btn-ghost">🌓 Перемкнути</button></div>
+        <div class="acc-setting" id="s-reset-row"><div><h3>Пароль</h3><p class="acc-muted">Надішлемо лист для зміни пароля на твою пошту.</p></div><button type="button" id="s-reset" class="acc-btn acc-btn-ghost">Змінити пароль</button></div>
+        <div class="acc-setting"><div><h3>Синхронізація</h3><p class="acc-muted" id="s-sync">Перевіряємо…</p></div></div>
+        <div class="acc-setting"><div><h3>Вихід</h3><p class="acc-muted">Вийти з акаунта на цьому пристрої.</p></div><button type="button" id="s-logout" class="acc-btn acc-btn-dark">Вийти</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Avatar picker -->
+<dialog id="avatar-dialog" class="acc-dialog" aria-labelledby="avatar-dialog-title">
+  <form method="dialog" class="acc-dialog-inner">
+    <div class="acc-dialog-head"><h2 id="avatar-dialog-title">Змінити аватар</h2><button value="close" class="acc-x" aria-label="Закрити">×</button></div>
+    <label class="acc-upload">
+      <input type="file" id="avatar-file" accept="image/*" hidden>
+      <span class="acc-btn acc-btn-primary">⬆ Завантажити своє фото</span>
+      <small class="acc-muted">JPG, PNG або WEBP. Фото буде обрізане до квадрата.</small>
+    </label>
+    <p class="acc-dialog-sub">Або обери кросівок-аватар:</p>
+    <div id="avatar-presets" class="acc-presets"></div>
+    <div class="acc-dialog-foot">
+      <button type="button" id="avatar-reset" class="acc-btn acc-btn-ghost">Прибрати фото</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="acc-toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="assets/js/account.js"></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

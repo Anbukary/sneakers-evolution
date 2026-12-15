@@ -1,48 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
 
-/* Shared site-wide integration layer for Sneakers Evolution */
-:root { --se-focus: #ff4d00; }
+/* Shared site-wide layer for Sneakers Evolution (loaded after each page's own styles, so it refines them) */
+:root {
+  --se-focus: #ff4d00;
+  --se-primary: #ff4d00; --se-primary-2: #ff7a3d; --se-ink: #2d3142;
+  --se-font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --se-font-head: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  --se-radius: 18px;
+  --se-shadow: 0 10px 30px rgba(20, 22, 35, .08);
+  --se-shadow-hover: 0 18px 40px rgba(20, 22, 35, .16);
+}
 html { scroll-behavior: smooth; }
 body { transition: background-color .22s ease, color .22s ease; }
-body.se-dark { background:#111216 !important; color:#f0f1f4 !important; }
+body, body * { font-family: var(--se-font-body); }
+h1, h2, h3, .logo, .logo *, .timeline-date, .sneaker-year, .brand-name, .acc-stat strong { font-family: var(--se-font-head) !important; }
+::selection { background: rgba(255, 77, 0, .25); }
+
+/* ---------- header ---------- */
+header:not(.acc-header) { background: rgba(45, 49, 66, .9) !important; backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); transition: box-shadow .25s, background .25s; }
+header.se-scrolled { box-shadow: 0 6px 24px rgba(0, 0, 0, .22) !important; background: rgba(36, 39, 54, .96) !important; }
+header .header-container { max-width: 1240px; margin: 0 auto; transition: padding .25s; }
+header.se-scrolled .header-container { padding-top: 10px; padding-bottom: 10px; }
+header .logo { letter-spacing: -.02em; font-weight: 900 !important; }
+header nav ul li a { padding: 6px 10px; border-radius: 999px; transition: background .2s, color .2s; }
+header nav ul li a::after { display: none; }
+header nav ul li a:hover { background: rgba(255, 255, 255, .1); color: #fff !important; }
+header nav a[aria-current="page"] { background: rgba(255, 77, 0, .18); color: #ff8a52 !important; }
+.se-account-link { display: inline-flex !important; align-items: center; gap: 8px; padding: 3px 12px 3px 3px !important; background: rgba(255, 255, 255, .1); }
+.se-nav-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid var(--se-primary); background: #fff; }
+
+/* ---------- hero ---------- */
+.hero { background: linear-gradient(115deg, rgba(14, 15, 22, .88) 0%, rgba(14, 15, 22, .55) 55%, rgba(255, 77, 0, .35) 100%), url('../../images/bg.jpg') center/cover no-repeat !important; }
+.hero h1 { font-weight: 900; font-size: clamp(2.3rem, 6vw, 4.6rem) !important; letter-spacing: -.03em; line-height: 1.05; text-shadow: 0 6px 30px rgba(0, 0, 0, .4); }
+.hero p { font-size: clamp(1rem, 1.6vw, 1.25rem) !important; color: #e9e9ee; max-width: 640px; margin-left: auto; margin-right: auto; }
+.btn { background: linear-gradient(135deg, var(--se-primary), var(--se-primary-2)) !important; box-shadow: 0 10px 24px rgba(255, 77, 0, .32); border-radius: 999px !important; }
+.btn:hover { box-shadow: 0 14px 30px rgba(255, 77, 0, .45) !important; transform: translateY(-3px); }
+.scroll-down { color: #fff; font-size: 1.6rem; opacity: .8; }
+
+/* ---------- sections ---------- */
+.section-title h2 { font-weight: 800; letter-spacing: -.02em; }
+.section-title h2::after { width: 56px !important; height: 4px !important; border-radius: 4px; background: linear-gradient(90deg, var(--se-primary), #ffb347) !important; }
+.section-title p { color: #6b6f7d; margin-top: 22px; }
+.page-intro { position: relative; padding: 140px 20px 64px !important; background: linear-gradient(120deg, rgba(16, 17, 24, .9), rgba(16, 17, 24, .6) 60%, rgba(255, 77, 0, .45)), url('../../images/bg.jpg') center 40%/cover no-repeat !important; }
+.page-intro h1 { font-weight: 900; letter-spacing: -.03em; }
+.page-intro ~ section .section-title h2 { display: none; }
+.page-intro ~ section { padding-top: 56px !important; }
+.page-intro ~ section .section-title { margin-bottom: 30px; }
+
+/* timeline */
+.timeline-content { border-radius: var(--se-radius) !important; box-shadow: var(--se-shadow) !important; transition: transform .25s, box-shadow .25s; }
+.timeline-content:hover { transform: translateY(-4px); box-shadow: var(--se-shadow-hover) !important; }
+.timeline-img { border-radius: 12px !important; height: 220px !important; }
+.timeline::after { background: linear-gradient(var(--se-primary), var(--se-ink)) !important; border-radius: 4px; }
+
+/* brands */
+.brands { background: radial-gradient(1200px 500px at 10% 0%, rgba(255, 77, 0, .18), transparent 60%), var(--se-ink) !important; }
+.brand-card { border-radius: var(--se-radius) !important; border: 1px solid rgba(255, 255, 255, .08); backdrop-filter: blur(4px); }
+.brand-card:hover { transform: translateY(-8px) !important; border-color: rgba(255, 122, 61, .5); }
+.brand-logo { box-shadow: 0 8px 20px rgba(0, 0, 0, .25); overflow: hidden; }
+.brand-logo > img { object-fit: contain; }
+
+/* iconic sneakers */
+.sneaker-cards { padding: 20px 4px 28px !important; scrollbar-width: thin; scrollbar-color: var(--se-primary) transparent; }
+.sneaker-cards::-webkit-scrollbar { height: 8px; }
+.sneaker-cards::-webkit-scrollbar-thumb { background: var(--se-primary); border-radius: 8px; }
+.sneaker-card { border-radius: var(--se-radius) !important; box-shadow: var(--se-shadow) !important; display: flex; flex-direction: column; cursor: pointer; }
+.sneaker-card:hover { transform: translateY(-8px) !important; box-shadow: var(--se-shadow-hover) !important; }
+.sneaker-img { height: 220px !important; background: #fff; transition: transform .4s ease; }
+.sneaker-card:hover .sneaker-img { transform: scale(1.04); }
+.sneaker-info { flex: 1; }
+.sneaker-year { display: inline-block; background: rgba(255, 77, 0, .1); padding: 2px 10px; border-radius: 999px; font-size: .88rem; }
+
+/* culture / future */
+.culture-img { border-radius: var(--se-radius) !important; }
+.innovation-item { border-radius: var(--se-radius) !important; border: 1px solid rgba(255, 255, 255, .08); }
+
+/* gallery */
+.gallery-item { border-radius: 16px !important; box-shadow: var(--se-shadow); }
+.gallery-container { gap: 18px !important; }
+@media (hover: none) { .gallery-overlay { opacity: 1 !important; } }
+
+/* releases */
+.release-card { border-radius: var(--se-radius) !important; box-shadow: var(--se-shadow) !important; border: 1px solid rgba(0, 0, 0, .04); transition: transform .25s, box-shadow .25s; }
+.release-card:hover { transform: translateY(-5px); box-shadow: var(--se-shadow-hover) !important; }
+.release-card .tag { background: linear-gradient(135deg, var(--se-primary), var(--se-primary-2)) !important; }
+
+/* contact + footer */
+.form-control { border-radius: 12px !important; border: 1.5px solid rgba(255, 255, 255, .12) !important; transition: border-color .2s, box-shadow .2s; }
+.form-control:focus { outline: none; border-color: var(--se-primary) !important; box-shadow: 0 0 0 4px rgba(255, 77, 0, .2); }
+footer:not(.acc-footer) { background: #14151b !important; }
+.footer-links { flex-wrap: wrap; gap: 6px 4px; }
+.footer-links a { font-size: 1rem !important; opacity: .85; }
+.footer-links a:hover { opacity: 1; }
+
+/* modal */
+.modal { backdrop-filter: blur(4px); }
+.modal-content { border-radius: 22px !important; }
+
+/* ---------- dark theme ---------- */
+body.se-dark { background: #111216 !important; color: #f0f1f4 !important; }
 body.se-dark section:not(.hero), body.se-dark .container, body.se-dark .card,
 body.se-dark .sneaker-card, body.se-dark .brand-card, body.se-dark .gallery-item,
-body.se-dark .timeline-item, body.se-dark .contact, body.se-dark footer {
-  color:#f0f1f4;
-}
-body.se-dark section:not(.hero) { background-color:#17191f; }
-body.se-dark input, body.se-dark textarea, body.se-dark select {
-  background:#20232b; color:#f4f4f5; border-color:#454956;
-}
-.se-global-tools {
-  position:fixed; right:16px; bottom:16px; z-index:1200;
-  display:flex; gap:8px; align-items:center;
-}
+body.se-dark .timeline-item, body.se-dark .contact, body.se-dark footer { color: #f0f1f4; }
+body.se-dark section:not(.hero) { background-color: #17191f; }
+body.se-dark .release-card { background: #1d1f26 !important; }
+body.se-dark .section-title p { color: #a3a7b4 !important; }
+body.se-dark input, body.se-dark textarea, body.se-dark select { background: #20232b; color: #f4f4f5; border-color: #454956; }
+body.dark-theme header nav a[aria-current="page"] { color: #ff8a52 !important; }
+
+/* ---------- global tools ---------- */
+.se-global-tools { position: fixed; right: 16px; bottom: 16px; z-index: 1200; display: flex; gap: 8px; align-items: center; }
 .se-global-tools button {
-  border:0; border-radius:999px; padding:11px 15px; cursor:pointer;
-  background:#ff4d00; color:#fff; font-weight:700; box-shadow:0 5px 18px #0003;
+  border: 0; border-radius: 999px; padding: 11px 16px; cursor: pointer; font-weight: 700;
+  background: linear-gradient(135deg, var(--se-primary), var(--se-primary-2)); color: #fff;
+  box-shadow: 0 8px 22px rgba(255, 77, 0, .35); transition: transform .15s, box-shadow .2s;
 }
-.se-global-tools button:focus-visible, .se-fav:focus-visible, .se-global-nav a:focus-visible {
-  outline:3px solid #00c2ff; outline-offset:3px;
-}
-.se-global-nav a[aria-current="page"] { color:#ff6a2b !important; }
+.se-global-tools button:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(255, 77, 0, .45); }
+.se-global-tools button:focus-visible, .se-fav:focus-visible, header nav a:focus-visible { outline: 3px solid #00c2ff; outline-offset: 3px; }
 .se-fav {
-  display:inline-flex; align-items:center; gap:6px; margin:8px 4px 4px 0;
-  padding:8px 12px; border:1px solid #ff4d00; border-radius:999px;
-  background:transparent; color:inherit; cursor:pointer; font:inherit;
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 20px 20px; align-self: flex-start;
+  padding: 8px 14px; border: 1.5px solid var(--se-primary); border-radius: 999px;
+  background: transparent; color: var(--se-primary); cursor: pointer; font: inherit; font-weight: 600; transition: background .2s, color .2s;
 }
-.se-fav[aria-pressed="true"] { background:#ff4d00; color:#fff; }
+.se-fav:hover { background: rgba(255, 77, 0, .08); }
+.se-fav[aria-pressed="true"] { background: var(--se-primary); color: #fff; }
+body.dark-theme .se-fav { color: #ff8a52 !important; }
+body.dark-theme .se-fav[aria-pressed="true"] { color: #fff !important; }
 .se-site-notice {
-  position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:1400;
-  max-width:min(92vw,600px); background:#22242b; color:white; border-radius:12px;
-  padding:11px 16px; box-shadow:0 8px 30px #0004; font-size:.92rem;
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 1400;
+  max-width: min(92vw, 600px); background: #22242b; color: white; border-radius: 12px;
+  padding: 11px 16px; box-shadow: 0 8px 30px #0004; font-size: .92rem;
 }
-/* Sub-pages already show the title in .page-intro: avoid a duplicate heading */
-.page-intro ~ section .section-title h2 { display:none; }
-.page-intro ~ section { padding-top:50px !important; }
-/* Keep the back-to-top button above the global tools instead of under them */
-.back-to-top { bottom:80px !important; right:20px !important; }
-@media (max-width:700px) {
- .back-to-top { bottom:70px !important; right:12px !important; width:44px !important; height:44px !important; }
- .se-global-tools { right:10px; bottom:10px; }
- .se-global-tools button { padding:10px 12px; font-size:.85rem; }
+.back-to-top { bottom: 80px !important; right: 20px !important; box-shadow: 0 8px 20px rgba(0, 0, 0, .2); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media (max-width: 700px) {
+  .back-to-top { bottom: 70px !important; right: 12px !important; width: 44px !important; height: 44px !important; }
+  .se-global-tools { right: 10px; bottom: 10px; }
+  .se-global-tools button { padding: 10px 13px; font-size: .85rem; }
+  .page-intro { padding: 120px 18px 44px !important; }
 }
