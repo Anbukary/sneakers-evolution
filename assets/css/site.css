@@ -1,0 +1,48 @@
+
+/* Shared site-wide integration layer for Sneakers Evolution */
+:root { --se-focus: #ff4d00; }
+html { scroll-behavior: smooth; }
+body { transition: background-color .22s ease, color .22s ease; }
+body.se-dark { background:#111216 !important; color:#f0f1f4 !important; }
+body.se-dark section:not(.hero), body.se-dark .container, body.se-dark .card,
+body.se-dark .sneaker-card, body.se-dark .brand-card, body.se-dark .gallery-item,
+body.se-dark .timeline-item, body.se-dark .contact, body.se-dark footer {
+  color:#f0f1f4;
+}
+body.se-dark section:not(.hero) { background-color:#17191f; }
+body.se-dark input, body.se-dark textarea, body.se-dark select {
+  background:#20232b; color:#f4f4f5; border-color:#454956;
+}
+.se-global-tools {
+  position:fixed; right:16px; bottom:16px; z-index:1200;
+  display:flex; gap:8px; align-items:center;
+}
+.se-global-tools button {
+  border:0; border-radius:999px; padding:11px 15px; cursor:pointer;
+  background:#ff4d00; color:#fff; font-weight:700; box-shadow:0 5px 18px #0003;
+}
+.se-global-tools button:focus-visible, .se-fav:focus-visible, .se-global-nav a:focus-visible {
+  outline:3px solid #00c2ff; outline-offset:3px;
+}
+.se-global-nav a[aria-current="page"] { color:#ff6a2b !important; }
+.se-fav {
+  display:inline-flex; align-items:center; gap:6px; margin:8px 4px 4px 0;
+  padding:8px 12px; border:1px solid #ff4d00; border-radius:999px;
+  background:transparent; color:inherit; cursor:pointer; font:inherit;
+}
+.se-fav[aria-pressed="true"] { background:#ff4d00; color:#fff; }
+.se-site-notice {
+  position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:1400;
+  max-width:min(92vw,600px); background:#22242b; color:white; border-radius:12px;
+  padding:11px 16px; box-shadow:0 8px 30px #0004; font-size:.92rem;
+}
+/* Sub-pages already show the title in .page-intro: avoid a duplicate heading */
+.page-intro ~ section .section-title h2 { display:none; }
+.page-intro ~ section { padding-top:50px !important; }
+/* Keep the back-to-top button above the global tools instead of under them */
+.back-to-top { bottom:80px !important; right:20px !important; }
+@media (max-width:700px) {
+ .back-to-top { bottom:70px !important; right:12px !important; width:44px !important; height:44px !important; }
+ .se-global-tools { right:10px; bottom:10px; }
+ .se-global-tools button { padding:10px 12px; font-size:.85rem; }
+}
