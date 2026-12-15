@@ -20,7 +20,9 @@ const MODELS = {
   'Puma Suede':            { img: 'images/icons/Puma Suede.jpg', brand: 'Puma' },
   'Nike Air Force 1':      { img: 'images/icons/Nike Air Force 1.jpg', brand: 'Nike' }
 };
+// Avatar presets: the six original photos (before the extended catalog is merged in).
 const PRESETS = Object.entries(MODELS).map(([name, m]) => ({ name, src: m.img }));
+(window.SE_MODELS || []).forEach(m => { MODELS[m.name] = { img: m.img, brand: m.brand, fallback: m.fallback }; });
 const LEVELS = [
   { min: 0, name: 'Новачок' },
   { min: 2, name: 'Колекціонер' },
@@ -153,6 +155,7 @@ function renderFavs(favs = readFavs()) {
     const card = document.createElement('article'); card.className = 'acc-fav';
     const img = document.createElement('img');
     img.src = MODELS[f.name]?.img || 'images/bg.jpg'; img.alt = f.name; img.loading = 'lazy';
+    img.addEventListener('error', () => { img.src = MODELS[f.name]?.fallback || 'images/bg.jpg'; }, { once: true });
     const body = document.createElement('div'); body.className = 'acc-fav-body';
     const h = document.createElement('h3'); h.textContent = f.name;
     const y = document.createElement('p'); y.className = 'acc-muted'; y.textContent = [MODELS[f.name]?.brand, f.year].filter(Boolean).join(' · ');
