@@ -64,7 +64,20 @@
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(150 120) scale(.6)"><path d="M20 230c60-8 140-60 190-130 45 16 95 28 160 30 65 3 140 32 120 120v20H20z"/><path d="M10 270h500"/></g><text x="300" y="105" text-anchor="middle" font-family="Montserrat,Segoe UI,Arial" font-size="24" font-weight="800" fill="#fff" fill-opacity=".72" letter-spacing="4">${esc(m.brand.toUpperCase())}</text><text x="300" y="320" text-anchor="middle" font-family="Montserrat,Segoe UI,Arial" font-size="54" font-weight="900" fill="#fff">${esc(model)}</text></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
-  NEW.forEach(m => { m.img = 'images/models/' + m.file; m.fallback = placeholder(m); });
+  // Автори фото (вільні ліцензії Wikimedia Commons / Flickr). Повний список — images/models/CREDITS.txt
+  const CREDITS = {
+    'adidas-sl72.jpg': 'LeDroider, CC0',
+    'adidas-spezial.jpg': 'LeDroider, CC0',
+    'adidas-gazelle.jpg': 'LeDroider, CC0',
+    'nike-cortez.jpg': 'LeDroider, CC0',
+    'adidas-samba.jpg': 'Pangalau, CC BY-SA 4.0',
+    'adidas-stan-smith.jpg': 'Jason V, CC BY 2.0',
+    'nike-dunk.jpg': 'Quimacian, CC BY-SA 4.0',
+    'nike-air-max-90.jpg': 'Mfagoaguna1, CC BY-SA 4.0',
+    'nb-990v4.jpg': 'slgckgc (Flickr), CC BY 2.0',
+    'adidas-italia.jpg': 'adifansnet (Flickr), CC BY-SA 2.0'
+  };
+  NEW.forEach(m => { m.img = 'images/models/' + m.file; m.fallback = placeholder(m); m.credit = CREDITS[m.file] || ''; });
 
   window.SE_MODELS = [...BASE, ...NEW];
 
@@ -78,7 +91,7 @@
   NEW.forEach(m => {
     const card = document.createElement('div');
     card.className = 'sneaker-card'; card.dataset.brand = m.brand;
-    card.innerHTML = `<img alt="${esc(m.name)}" class="sneaker-img" loading="lazy" decoding="async" src="${esc(m.img)}"/>
+    card.innerHTML = `<img alt="${esc(m.name)}" class="sneaker-img" loading="lazy" decoding="async" src="${esc(m.img)}"${m.credit ? ` title="Фото: ${esc(m.credit)}"` : ""}/>
       <div class="sneaker-info"><h3 class="sneaker-name">${esc(m.name)}</h3><div class="sneaker-year">${esc(m.year)}</div><p>${esc(m.text)}</p></div>`;
     const img = card.querySelector('img');
     img.addEventListener('error', () => { img.src = m.fallback; img.classList.add('is-placeholder'); }, { once: true });
@@ -86,7 +99,7 @@
       const modal = document.getElementById('sneakerModal'), content = document.getElementById('modalContent');
       if (!modal || !content) return;
       content.innerHTML = `<h2>${esc(m.name)}</h2><h3>${esc(m.brand)} · Рік: ${esc(m.year)}</h3>
-        <img src="${esc(img.src)}" alt="${esc(m.name)}" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:20px 0;"><p>${esc(m.text)}</p>`;
+        <img src="${esc(img.src)}" alt="${esc(m.name)}" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:20px 0 6px;">${m.credit && !img.classList.contains("is-placeholder") ? `<p style="font-size:.78rem;opacity:.65;margin:0 0 14px">Фото: ${esc(m.credit)}</p>` : ""}<p>${esc(m.text)}</p>`;
       modal.style.display = 'flex'; document.body.style.overflow = 'hidden';
     });
     holder.appendChild(card);

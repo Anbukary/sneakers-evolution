@@ -322,6 +322,7 @@ try {
     await loadProfile();
     syncSession(); render(); setView('profile');
     if (location.hash === '#favorites') $('ptab-favs').click();
+    if (db) getDoc(doc(db, 'admins', u.uid)).then(s => show($('s-admin-row'), s.exists())).catch(() => {});
   });
 } catch (e) {
   setView('auth');

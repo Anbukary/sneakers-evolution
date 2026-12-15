@@ -1,0 +1,15 @@
+Фото моделей — вільні ліцензії (можна використовувати з зазначенням автора).
+
+adidas-sl72.jpg        LeDroider, CC0            https://commons.wikimedia.org/wiki/File:Adidas_SL_72_OG.jpg
+adidas-spezial.jpg     LeDroider, CC0            https://commons.wikimedia.org/wiki/File:Adidas_Handball_Spezial.jpg
+adidas-gazelle.jpg     LeDroider, CC0            https://commons.wikimedia.org/wiki/File:Adidas_Gazelle.jpg
+nike-cortez.jpg        LeDroider, CC0            https://commons.wikimedia.org/wiki/File:Nike_Cortez.jpg
+adidas-samba.jpg       Pangalau, CC BY-SA 4.0    https://commons.wikimedia.org/wiki/File:Adidas_Samba.jpg
+adidas-stan-smith.jpg  Jason V, CC BY 2.0        https://commons.wikimedia.org/wiki/File:Adidas_Stan_Smiths_sneaker.jpg
+nike-dunk.jpg          Quimacian, CC BY-SA 4.0   https://commons.wikimedia.org/wiki/File:Nike_Dunk_Low.jpg  (повернуто на 90°)
+nike-air-max-90.jpg    Mfagoaguna1, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Nike_Air_Max_90.jpg
+nb-990v4.jpg           slgckgc, CC BY 2.0        https://www.flickr.com/photos/14771153@N04/39013677870
+adidas-italia.jpg      adifansnet, CC BY-SA 2.0  https://www.flickr.com/photos/35301442@N07/3831541435
+
+Без фото (немає вільних знімків): nb-991, nb-992, nb-993, nb-990v3, nb-990v5, nb-990v7, adidas-japan.
+Щоб додати своє фото — покладіть файл з такою назвою в цю папку.
