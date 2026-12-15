@@ -6,7 +6,7 @@
   const pages = [
     ['index.html','Головна'], ['history.html','Історія'], ['brands.html','Бренди'],
     ['sneakers.html','Моделі'], ['culture.html','Культура'],
-    ['releases.html','Новини та релізи'], ['gallery.html','Галерея'],
+    ['releases.html','Новини та релізи'], ['lab.html','Снікер-лаб'],
     ['account.html','Кабінет']
   ];
   const current = location.pathname.split('/').pop() || 'index.html';
