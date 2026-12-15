@@ -29,8 +29,6 @@
   };
   applyTheme();
 
-  // Hide the preloader as soon as the page is usable, without waiting for fonts and every image.
-  setTimeout(() => document.querySelector('.preloader')?.classList.add('hide'), 200);
 
   // A consistent, keyboard-accessible set of global tools on every page.
   const tools = document.createElement('div');
