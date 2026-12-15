@@ -75,7 +75,12 @@
     'nike-dunk.jpg': 'Quimacian, CC BY-SA 4.0',
     'nike-air-max-90.jpg': 'Mfagoaguna1, CC BY-SA 4.0',
     'nb-990v4.jpg': 'slgckgc (Flickr), CC BY 2.0',
-    'adidas-italia.jpg': 'adifansnet (Flickr), CC BY-SA 2.0'
+    'adidas-italia.jpg': 'adifansnet (Flickr), CC BY-SA 2.0',
+    'nb-991.jpg': 'Andy Pang @ shootx2 (Flickr), CC BY-NC-ND 2.0',
+    'nb-992.jpg': 'Andy Pang @ shootx2 (Flickr), CC BY-NC-ND 2.0',
+    'nb-993.jpg': 'Andy Pang @ shootx2 (Flickr), CC BY-NC-ND 2.0',
+    'nb-990v3.jpg': 'Andy Pang @ shootx2 (Flickr), CC BY-NC-ND 2.0',
+    'nb-990v5.jpg': 'SoQ (Flickr), CC BY-NC-ND 2.0'
   };
   NEW.forEach(m => { m.img = 'images/models/' + m.file; m.fallback = placeholder(m); m.credit = CREDITS[m.file] || ''; });
 
